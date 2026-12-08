@@ -361,3 +361,75 @@ export async function assignClassTeacherAction(input: {
   revalidatePath("/hod/timetable");
   return { success: "Class teacher assigned." };
 }
+
+export async function updateDraftSlotAction(input: {
+  timetableId: string;
+  day: number;
+  period: number;
+  subjectId: string | null;
+  facultyId: string | null;
+  roomId: string | null;
+}) {
+  const { profile: hod } = await requireRole(["hod"]);
+  const parsed = z
+    .object({
+      timetableId: z.string().uuid(),
+      day: z.coerce.number().int().min(1).max(5),
+      period: z.coerce.number().int().min(1).max(6),
+      subjectId: z.string().uuid().nullable(),
+      facultyId: z.string().uuid().nullable(),
+      roomId: z.string().uuid().nullable(),
+    })
+    .safeParse(input);
+
+  if (!parsed.success) {
+    return { error: "Invalid slot edit parameters." };
+  }
+
+  const { timetableId, day, period, subjectId, facultyId, roomId } =
+    parsed.data;
+  const supabase = await createClient();
+
+  const { data: tt, error: ttErr } = await supabase
+    .from("timetables")
+    .select("id, status")
+    .eq("id", timetableId)
+    .single();
+
+  if (ttErr || !tt) return { error: "Timetable not found." };
+  if (tt.status !== "draft") {
+    return { error: "Only draft timetables can be edited manually." };
+  }
+
+  if (!subjectId || !facultyId || !roomId) {
+    const { error: delErr } = await supabase
+      .from("timetable_slots")
+      .delete()
+      .eq("timetable_id", timetableId)
+      .eq("day", day)
+      .eq("period", period);
+    if (delErr) return { error: delErr.message };
+  } else {
+    const { error: upsertErr } = await supabase.from("timetable_slots").upsert(
+      {
+        timetable_id: timetableId,
+        day,
+        period,
+        subject_id: subjectId,
+        faculty_id: facultyId,
+        room_id: roomId,
+      },
+      { onConflict: "timetable_id,day,period" }
+    );
+    if (upsertErr) return { error: upsertErr.message };
+  }
+
+  await supabase.from("audit_log").insert({
+    actor_id: hod.id,
+    action: "timetable_slot_edited",
+    target: `${timetableId}:D${day}P${period}`,
+  });
+
+  revalidatePath("/hod/timetable");
+  return { success: `Updated Day ${day}, Period ${period}.` };
+}
