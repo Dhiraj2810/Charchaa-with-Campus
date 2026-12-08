@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Next.js & AI Product Intern",
+    "company": "Charchaa Labs Pune",
+    "type": "internship",
+    "skills": ["TypeScript", "React", "Next.js", "PostgreSQL"],
+    "branches": ["CSE", "IT", "AI&DS"],
+    "min_year": 2,
+    "link": "https://careers.example.com/charchaa-labs-intern"
+  },
+  {
+    "title": "Backend Distributed Systems Intern",
+    "company": "PuneCloud Infra",
+    "type": "internship",
+    "skills": ["Java", "Spring Boot", "Docker", "SQL"],
+    "branches": ["CSE", "IT"],
+    "min_year": 3,
+    "link": "https://careers.example.com/punecloud"
+  },
+  {
+    "title": "AI Startup Demo Cohort — Fall/Winter",
+    "company": "Sahyadri Founders Club",
+    "type": "startup",
+    "skills": ["Python", "Next.js", "React", "PostgreSQL"],
+    "branches": ["CSE", "IT", "AI&DS", "E&TC"],
+    "min_year": 2,
+    "link": "https://startups.example.com/sahyadri-cohort"
+  }
+]
