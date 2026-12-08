@@ -3,7 +3,7 @@
 **Vertical:** Campus Ecosystem (NMIET Pune)
 
 ## Problem
-Engineering campuses like NMIET Pune rely on fragmented WhatsApp groups, spreadsheets, and notice boards for timetables, faculty workloads, club approvals, campus events, and placement opportunities. Students struggle to find relevant internships or skill roadmaps, faculty receive off-campus noise, and HODs lack an auditable workflow for approvals and conflict-free scheduling.
+Engineering campuses like Pune rely on fragmented WhatsApp groups, spreadsheets, and notice boards for timetables, faculty workloads, club approvals, campus events, and placement opportunities. Students struggle to find relevant internships or skill roadmaps, faculty receive off-campus noise, and HODs lack an auditable workflow for approvals and conflict-free scheduling.
 
 ## Solution
 **Charchaa with Campus** is a unified, role-based campus ecosystem web application for **Students**, **Faculty**, and **HODs** at NMIET Pune, built with Next.js App Router, TypeScript, Tailwind CSS, and Supabase (Postgres + Row Level Security + Auth).
