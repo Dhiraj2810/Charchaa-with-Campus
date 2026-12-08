@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { Menu } from "lucide-react";
+import { Bell, Menu } from "lucide-react";
 import { StudentSidebar } from "@/components/sidebars/StudentSidebar";
 import { FacultySidebar } from "@/components/sidebars/FacultySidebar";
 import { HodSidebar } from "@/components/sidebars/HodSidebar";
@@ -9,6 +10,9 @@ import { ROLE_META, ROLES_ORDER, type UserRole } from "@/types/roles";
 
 interface RoleLayoutProps {
   initialRole?: UserRole;
+  userName?: string;
+  unreadNotifications?: number;
+  isAuthenticated?: boolean;
   children?: ReactNode;
 }
 
@@ -18,11 +22,16 @@ interface RoleLayoutProps {
  */
 export function RoleLayout({
   initialRole = "student",
+  userName,
+  unreadNotifications = 0,
+  isAuthenticated = false,
   children,
 }: RoleLayoutProps) {
   const [activeRole, setActiveRole] = useState<UserRole>(initialRole);
   const [activeNavId, setActiveNavId] = useState<string>("overview");
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const effectiveRole = isAuthenticated ? initialRole : activeRole;
 
   const handleRoleChange = (role: UserRole) => {
     setActiveRole(role);
@@ -30,35 +39,26 @@ export function RoleLayout({
   };
 
   const renderSidebar = (onCloseMobile?: () => void) => {
-    switch (activeRole) {
+    const commonProps = {
+      activeItemId: activeNavId,
+      onSelectItem: setActiveNavId,
+      onCloseMobile,
+      userName,
+      unreadNotifications,
+      showSignOut: isAuthenticated,
+    };
+
+    switch (effectiveRole) {
       case "student":
-        return (
-          <StudentSidebar
-            activeItemId={activeNavId}
-            onSelectItem={setActiveNavId}
-            onCloseMobile={onCloseMobile}
-          />
-        );
+        return <StudentSidebar {...commonProps} />;
       case "faculty":
-        return (
-          <FacultySidebar
-            activeItemId={activeNavId}
-            onSelectItem={setActiveNavId}
-            onCloseMobile={onCloseMobile}
-          />
-        );
+        return <FacultySidebar {...commonProps} />;
       case "hod":
-        return (
-          <HodSidebar
-            activeItemId={activeNavId}
-            onSelectItem={setActiveNavId}
-            onCloseMobile={onCloseMobile}
-          />
-        );
+        return <HodSidebar {...commonProps} />;
     }
   };
 
-  const roleMeta = ROLE_META[activeRole];
+  const roleMeta = ROLE_META[effectiveRole];
 
   return (
     <div className="flex min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
@@ -96,39 +96,63 @@ export function RoleLayout({
                 Charchaa with Campus
               </h1>
               <p className="hidden text-xs text-zinc-500 sm:block dark:text-zinc-400">
-                {roleMeta.label} Workspace
+                NMIET Pune · {roleMeta.label} Workspace
               </p>
             </div>
           </div>
 
-          {/* Role switcher for previewing Student / Faculty / HOD sidebars */}
-          <div
-            role="group"
-            aria-label="Switch role sidebar"
-            className="inline-flex rounded-lg border border-zinc-200 bg-zinc-100 p-1 dark:border-zinc-800 dark:bg-zinc-900"
-          >
-            {ROLES_ORDER.map((role) => {
-              const isSelected = activeRole === role;
-              return (
-                <button
-                  key={role}
-                  type="button"
-                  onClick={() => handleRoleChange(role)}
-                  aria-pressed={isSelected}
-                  className={`rounded-md px-3 py-1 text-xs font-medium transition-colors sm:text-sm ${
-                    isSelected
-                      ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100"
-                      : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
-                  }`}
+          <div className="flex items-center gap-3">
+            {isAuthenticated ? (
+              <Link
+                href="/notifications"
+                aria-label="Notifications"
+                className="relative rounded-lg border border-zinc-200 p-2 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+              >
+                <Bell className="h-4 w-4" />
+                {unreadNotifications > 0 ? (
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
+                    {unreadNotifications}
+                  </span>
+                ) : null}
+              </Link>
+            ) : (
+              <>
+                <div
+                  role="group"
+                  aria-label="Switch role sidebar"
+                  className="hidden rounded-lg border border-zinc-200 bg-zinc-100 p-1 sm:inline-flex dark:border-zinc-800 dark:bg-zinc-900"
                 >
-                  {ROLE_META[role].shortLabel}
-                </button>
-              );
-            })}
+                  {ROLES_ORDER.map((role) => {
+                    const isSelected = effectiveRole === role;
+                    return (
+                      <button
+                        key={role}
+                        type="button"
+                        onClick={() => handleRoleChange(role)}
+                        aria-pressed={isSelected}
+                        className={`rounded-md px-3 py-1 text-xs font-medium transition-colors ${
+                          isSelected
+                            ? "bg-white text-zinc-900 shadow-xs dark:bg-zinc-800 dark:text-zinc-100"
+                            : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                        }`}
+                      >
+                        {ROLE_META[role].shortLabel}
+                      </button>
+                    );
+                  })}
+                </div>
+                <Link
+                  href="/login"
+                  className="rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+                >
+                  Sign In
+                </Link>
+              </>
+            )}
           </div>
         </header>
 
-        <main className="flex-1 p-6">
+        <main className="flex-1 p-4 sm:p-6">
           {children ?? (
             <div className="mx-auto max-w-4xl rounded-xl border border-dashed border-zinc-300 bg-white p-8 dark:border-zinc-700 dark:bg-zinc-950">
               <span
@@ -140,11 +164,7 @@ export function RoleLayout({
                 {roleMeta.label} Layout Ready
               </h2>
               <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-                {roleMeta.description}. Section selected:{" "}
-                <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
-                  {activeNavId}
-                </span>
-                .
+                {roleMeta.description}. Sign in to access your NMIET Pune workspace.
               </p>
             </div>
           )}
