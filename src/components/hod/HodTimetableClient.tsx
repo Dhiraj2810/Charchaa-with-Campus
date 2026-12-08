@@ -173,12 +173,12 @@ export function HodTimetableClient({
             {isPending ? "Working..." : "Generate Draft Timetable"}
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
             <select
               aria-label="Class teacher faculty"
               value={ctFacultyId}
               onChange={(e) => setCtFacultyId(e.target.value)}
-              className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm sm:w-auto dark:border-zinc-700 dark:bg-zinc-900"
             >
               {facultyList.map((f) => (
                 <option key={f.id} value={f.id}>

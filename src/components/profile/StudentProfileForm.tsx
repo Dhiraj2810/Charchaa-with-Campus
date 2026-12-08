@@ -301,7 +301,7 @@ export function StudentProfileForm({
         >
           Skills
         </label>
-        <div className="mt-2 flex gap-2">
+        <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <input
             id="skill-input"
             type="text"

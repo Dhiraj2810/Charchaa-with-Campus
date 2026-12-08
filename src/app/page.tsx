@@ -15,19 +15,19 @@ import { LandingRolePreview } from "@/components/landing/LandingRolePreview";
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="min-h-screen overflow-x-clip bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       {/* Top Navigation */}
       <header className="sticky top-0 z-40 border-b border-zinc-200/80 bg-white/80 backdrop-blur-md dark:border-zinc-800/80 dark:bg-zinc-950/80">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
-              <GraduationCap className="h-5 w-5" />
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 sm:px-6">
+          <Link href="/" className="flex min-w-0 items-center gap-2">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white sm:h-9 sm:w-9 dark:bg-zinc-100 dark:text-zinc-900">
+              <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
-            <div className="flex flex-col">
-              <span className="text-sm font-bold tracking-tight sm:text-base">
+            <div className="flex min-w-0 flex-col">
+              <span className="truncate text-xs font-bold tracking-tight sm:text-base">
                 Charchaa with Campus
               </span>
-              <span className="text-[10px] font-medium uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+              <span className="text-[9px] font-medium uppercase tracking-widest text-zinc-500 sm:text-[10px] dark:text-zinc-400">
                 NMIET Pune
               </span>
             </div>
@@ -48,16 +48,16 @@ export default function LandingPage() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <Link
               href="/login"
-              className="rounded-lg px-3.5 py-2 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 sm:text-sm dark:text-zinc-300 dark:hover:bg-zinc-900"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 sm:px-3.5 sm:py-2 sm:text-sm dark:text-zinc-300 dark:hover:bg-zinc-900"
             >
               Sign In
             </Link>
             <Link
               href="/signup"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-700 sm:text-sm dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+              className="inline-flex items-center gap-1 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-zinc-700 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-sm dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
             >
               Get Started
               <ArrowRight className="h-3.5 w-3.5" />
@@ -72,14 +72,14 @@ export default function LandingPage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -top-40 -z-10 h-[520px] bg-gradient-to-b from-sky-100/70 via-zinc-50 to-transparent dark:from-sky-950/30 dark:via-zinc-950"
         />
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24">
-          <div className="space-y-6 lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-800 dark:border-sky-900 dark:bg-sky-950/60 dark:text-sky-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              Built for NMIET Pune · Role-Based Campus Ecosystem
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:py-24">
+          <div className="min-w-0 space-y-6 lg:col-span-6">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-[11px] font-medium text-sky-800 sm:text-xs dark:border-sky-900 dark:bg-sky-950/60 dark:text-sky-300">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">Built for NMIET Pune · Campus Ecosystem</span>
             </div>
 
-            <h1 className="text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
+            <h1 className="text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
               One unified campus hub for{" "}
               <span className="bg-gradient-to-r from-sky-600 to-emerald-600 bg-clip-text text-transparent dark:from-sky-400 dark:to-emerald-400">
                 Students, Faculty & HODs
@@ -109,29 +109,29 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 border-t border-zinc-200/80 pt-6 dark:border-zinc-800">
+            <div className="grid grid-cols-3 gap-2 border-t border-zinc-200/80 pt-6 sm:gap-4 dark:border-zinc-800">
               <div>
-                <p className="text-xl font-bold tracking-tight">3 Roles</p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                <p className="text-base font-bold tracking-tight sm:text-xl">3 Roles</p>
+                <p className="text-[11px] text-zinc-500 sm:text-xs dark:text-zinc-400">
                   Student, Faculty, HOD
                 </p>
               </div>
               <div>
-                <p className="text-xl font-bold tracking-tight">2-of-3</p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  HOD Quorum Approvals
+                <p className="text-base font-bold tracking-tight sm:text-xl">2-of-3</p>
+                <p className="text-[11px] text-zinc-500 sm:text-xs dark:text-zinc-400">
+                  HOD Quorum
                 </p>
               </div>
               <div>
-                <p className="text-xl font-bold tracking-tight">100% RLS</p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Postgres Row Security
+                <p className="text-base font-bold tracking-tight sm:text-xl">100% RLS</p>
+                <p className="text-[11px] text-zinc-500 sm:text-xs dark:text-zinc-400">
+                  Row Security
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <LandingRolePreview />
           </div>
         </div>

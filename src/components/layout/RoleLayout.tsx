@@ -61,7 +61,7 @@ export function RoleLayout({
   const roleMeta = ROLE_META[effectiveRole];
 
   return (
-    <div className="flex min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="flex min-h-screen overflow-x-clip bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       {/* Desktop sidebar */}
       <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:shrink-0">
         {renderSidebar()}
@@ -83,21 +83,21 @@ export function RoleLayout({
 
       {/* Main content column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-zinc-200/80 bg-white/80 px-4 backdrop-blur-md sm:px-6 dark:border-zinc-800/80 dark:bg-zinc-950/80">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b border-zinc-200/80 bg-white/80 px-3 backdrop-blur-md sm:gap-4 sm:px-6 dark:border-zinc-800/80 dark:bg-zinc-950/80">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
-              className="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 lg:hidden dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+              className="shrink-0 rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 lg:hidden dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div>
-              <h1 className="text-sm font-bold tracking-tight sm:text-base">
+            <div className="min-w-0">
+              <h1 className="truncate text-sm font-bold tracking-tight sm:text-base">
                 Charchaa with Campus
               </h1>
-              <p className="hidden text-xs text-zinc-500 sm:block dark:text-zinc-400">
+              <p className="hidden truncate text-xs text-zinc-500 sm:block dark:text-zinc-400">
                 NMIET Pune · {roleMeta.label} Workspace
               </p>
             </div>
