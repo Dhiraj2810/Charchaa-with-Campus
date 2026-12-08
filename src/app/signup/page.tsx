@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { ArrowLeft, GraduationCap } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { BRANCHES, STAFF_DESIGNATIONS } from "@/lib/constants";
 import { staffSignupSchema, studentSignupSchema } from "@/lib/validators";
@@ -129,7 +130,20 @@ export default function SignupPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-zinc-50 px-4 py-12 dark:bg-zinc-950">
       <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <div className="mb-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to Home
+          </Link>
+        </div>
+
         <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900">
+            <GraduationCap className="h-5 w-5" />
+          </div>
           <p className="text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
             NMIET Pune
           </p>
