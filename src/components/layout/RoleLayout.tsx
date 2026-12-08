@@ -61,9 +61,11 @@ export function RoleLayout({
   const roleMeta = ROLE_META[effectiveRole];
 
   return (
-    <div className="flex min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100">
+    <div className="flex min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       {/* Desktop sidebar */}
-      <aside className="hidden lg:block lg:shrink-0">{renderSidebar()}</aside>
+      <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:shrink-0">
+        {renderSidebar()}
+      </aside>
 
       {/* Mobile sidebar drawer */}
       {mobileOpen ? (
@@ -81,18 +83,18 @@ export function RoleLayout({
 
       {/* Main content column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between gap-4 border-b border-zinc-200 bg-white px-4 sm:px-6 dark:border-zinc-800 dark:bg-zinc-950">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b border-zinc-200/80 bg-white/80 px-4 backdrop-blur-md sm:px-6 dark:border-zinc-800/80 dark:bg-zinc-950/80">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
-              className="rounded-md p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 lg:hidden dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+              className="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 lg:hidden dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
             >
               <Menu className="h-5 w-5" />
             </button>
             <div>
-              <h1 className="text-base font-semibold tracking-tight sm:text-lg">
+              <h1 className="text-sm font-bold tracking-tight sm:text-base">
                 Charchaa with Campus
               </h1>
               <p className="hidden text-xs text-zinc-500 sm:block dark:text-zinc-400">
@@ -106,11 +108,12 @@ export function RoleLayout({
               <Link
                 href="/notifications"
                 aria-label="Notifications"
-                className="relative rounded-lg border border-zinc-200 p-2 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                className="relative inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 <Bell className="h-4 w-4" />
+                <span className="hidden sm:inline">Alerts</span>
                 {unreadNotifications > 0 ? (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">
                     {unreadNotifications}
                   </span>
                 ) : null}
@@ -152,9 +155,9 @@ export function RoleLayout({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">
           {children ?? (
-            <div className="mx-auto max-w-4xl rounded-xl border border-dashed border-zinc-300 bg-white p-8 dark:border-zinc-700 dark:bg-zinc-950">
+            <div className="mx-auto max-w-4xl rounded-2xl border border-dashed border-zinc-300 bg-white p-8 dark:border-zinc-700 dark:bg-zinc-900">
               <span
                 className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${roleMeta.accentClass}`}
               >
