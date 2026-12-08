@@ -25,6 +25,7 @@ export async function saveStudentOnboardingAction(
     name: string;
     roll_no: string;
     prn: string;
+    degree: string;
     branch: string;
     year: number;
     semester: number;
@@ -47,6 +48,7 @@ export async function saveStudentOnboardingAction(
       name: parsed.data.name,
       roll_no: parsed.data.roll_no,
       prn: parsed.data.prn,
+      degree: parsed.data.degree,
       branch: parsed.data.branch,
       year: parsed.data.year,
       semester: parsed.data.semester,

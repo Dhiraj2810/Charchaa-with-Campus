@@ -47,6 +47,7 @@ interface SeedUser {
   name: string;
   role: "hod" | "faculty" | "student";
   branch: string;
+  degree?: string | null;
   year: number | null;
   semester: number | null;
   division: string | null;
@@ -284,6 +285,7 @@ async function upsertAuthUser(user: SeedUser): Promise<string> {
     name: user.name,
     email: user.email,
     branch: user.branch,
+    degree: user.degree ?? (user.role === "student" ? "B.E." : null),
     year: user.year,
     semester: user.semester,
     division: user.division,

@@ -4,6 +4,9 @@ export const COLLEGE_NAME = "NMIET Pune";
 export const BRANCHES = ["CSE", "IT", "AI&DS", "E&TC"] as const;
 export type Branch = (typeof BRANCHES)[number];
 
+export const DEGREES = ["B.E.", "B.Tech", "M.E.", "M.Tech", "MCA"] as const;
+export type Degree = (typeof DEGREES)[number];
+
 export const YEARS = [1, 2, 3, 4] as const;
 export const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 export const DIVISIONS = ["A", "B", "C"] as const;

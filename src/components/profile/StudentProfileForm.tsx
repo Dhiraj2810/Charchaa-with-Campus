@@ -4,6 +4,7 @@ import { useState, useTransition, type FormEvent } from "react";
 import { Plus, X } from "lucide-react";
 import {
   BRANCHES,
+  DEGREES,
   DIVISIONS,
   SEMESTERS,
   STUDENT_GOALS,
@@ -27,6 +28,7 @@ export function StudentProfileForm({
   const [name, setName] = useState(profile.name ?? "");
   const [rollNo, setRollNo] = useState(profile.roll_no ?? "");
   const [prn, setPrn] = useState(profile.prn ?? "");
+  const [degree, setDegree] = useState(profile.degree ?? DEGREES[0]);
   const [branch, setBranch] = useState(profile.branch ?? BRANCHES[0]);
   const [year, setYear] = useState<number>(profile.year ?? 1);
   const [semester, setSemester] = useState<number>(profile.semester ?? 1);
@@ -70,6 +72,7 @@ export function StudentProfileForm({
           name,
           roll_no: rollNo,
           prn,
+          degree,
           branch,
           year,
           semester,
@@ -155,6 +158,27 @@ export function StudentProfileForm({
             placeholder="PRN2024CSE001"
             className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
           />
+        </div>
+
+        <div>
+          <label
+            htmlFor="degree"
+            className="block text-sm font-medium text-zinc-700 dark:text-zinc-300"
+          >
+            Degree / Program
+          </label>
+          <select
+            id="degree"
+            value={degree}
+            onChange={(e) => setDegree(e.target.value)}
+            className="mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+          >
+            {DEGREES.map((deg) => (
+              <option key={deg} value={deg}>
+                {deg}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div>

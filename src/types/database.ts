@@ -6,6 +6,7 @@ export interface Profile {
   name: string;
   email: string;
   branch: string | null;
+  degree: string | null;
   year: number | null;
   semester: number | null;
   division: string | null;

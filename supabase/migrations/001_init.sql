@@ -13,6 +13,7 @@ create table if not exists public.profiles (
   name text not null default '',
   email text not null unique,
   branch text,
+  degree text,
   year int check (year is null or (year between 1 and 4)),
   semester int check (semester is null or (semester between 1 and 8)),
   division text,

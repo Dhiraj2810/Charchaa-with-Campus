@@ -31,6 +31,7 @@ export const studentOnboardingSchema = z.object({
   name: z.string().trim().min(2, "Full name is required").max(100),
   roll_no: z.string().trim().min(2, "Roll number is required").max(30),
   prn: z.string().trim().min(3, "PRN is required").max(30),
+  degree: z.string().trim().min(2, "Select your degree/program").max(40),
   branch: z.enum(BRANCHES, { message: "Select a valid branch" }),
   year: z.coerce.number().int().min(1).max(4),
   semester: z.coerce.number().int().min(1).max(8),
